@@ -15,32 +15,31 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
+SET FOREIGN_KEY_CHECKS=0;
+
 --
--- Table structure for table `notifications`
+-- Table structure for table `users`
 --
 
-DROP TABLE IF EXISTS `notifications`;
+DROP TABLE IF EXISTS `users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `notifications` (
+CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) NOT NULL,
-  `order_id` int(11) DEFAULT NULL,
-  `message` text NOT NULL,
-  `is_read` tinyint(1) DEFAULT 0,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`),
-  KEY `fk_notifications_orders` (`order_id`),
-  CONSTRAINT `fk_notifications_orders` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(100) NOT NULL,
+  `role` enum('admin','customer') NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `notifications`
+-- Dumping data for table `users`
 --
 
-INSERT INTO `notifications` VALUES (1,3,6,'🚚 Cleaner berangkat!',0,'2026-01-03 08:10:52');
-
+INSERT INTO `users` VALUES (1,'Admin Rapiin','admin@rapiin.com','admin123','admin','2025-12-26 15:47:32'),(2,'test','test@rapiin.com','test123','customer','2026-01-01 19:57:28'),(3,'Demo Customer','demo@rapiin.com','demo123','customer','2026-01-03 15:10:09');
 --
 -- Table structure for table `orders`
 --
@@ -70,28 +69,33 @@ CREATE TABLE `orders` (
 INSERT INTO `orders` VALUES (1,2,'Cleaning Kamar Kost','standard',1,60000,'(2) diproses','2026-01-01 12:58:33'),(2,2,'Cleaning Kamar Kost','standard',1,60000,'sudah bayar','2026-01-03 08:04:33'),(3,2,'Cleaning Kamar Kost','intensif',1,65000,'sudah bayar','2026-01-03 08:04:40'),(4,2,'Cleaning Kamar Mandi','standard',1,65000,'sudah bayar','2026-01-03 08:04:48'),(5,2,'Cleaning Kamar Mandi','intensif',1,70000,'(1) on_progress','2026-01-03 08:04:54'),(6,3,'Cleaning Kamar Kost','standard',2,120000,'(1) on_progress','2026-01-03 08:10:29');
 
 --
--- Table structure for table `users`
+-- Table structure for table `notifications`
 --
 
-DROP TABLE IF EXISTS `users`;
+DROP TABLE IF EXISTS `notifications`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `users` (
+CREATE TABLE `notifications` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(100) NOT NULL,
-  `email` varchar(100) NOT NULL,
-  `password` varchar(100) NOT NULL,
-  `role` enum('admin','customer') NOT NULL,
-  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `user_id` int(11) NOT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `message` text NOT NULL,
+  `is_read` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `fk_notifications_orders` (`order_id`),
+  CONSTRAINT `fk_notifications_orders` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `users`
+-- Dumping data for table `notifications`
 --
 
-INSERT INTO `users` VALUES (1,'Admin Rapiin','admin@rapiin.com','admin123','admin','2025-12-26 15:47:32'),(2,'test','test@rapiin.com','test123','customer','2026-01-01 19:57:28'),(3,'Demo Customer','demo@rapiin.com','demo123','customer','2026-01-03 15:10:09');
+INSERT INTO `notifications` VALUES (1,3,6,'🚚 Cleaner berangkat!',0,'2026-01-03 08:10:52');
+
+SET FOREIGN_KEY_CHECKS=1;
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

@@ -4,6 +4,8 @@
 
 > *A boarding-house cleaning service booking web app built with Java JSP & Servlet and MySQL — an Object-Oriented Programming course project at Telkom University.*
 
+🔗 **Live demo (versi PHP):** https://rapiin.great-site.net — login `demo@rapiin.com` / `demo123` (customer) atau `admin@rapiin.com` / `admin123` (admin).
+
 Repo ini berisi dua versi:
 - **`/` (root)** — versi asli tugas besar: **Java JSP & Servlet**.
 - **`php/`** — versi **PHP native (PDO)** dengan tampilan, alur, dan model OOP (`User` → `Customer`/`Admin`) yang sama, dibuat agar aplikasi bisa di-hosting gratis di shared hosting PHP. Versi inilah yang dipakai untuk demo online.
