@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: rapi-in
+    runtime: docker
+    plan: free
+    healthCheckPath: /
