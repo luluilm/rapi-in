@@ -1,0 +1,193 @@
+.manage-container {
+    padding: 30px;
+}
+
+        .manage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .manage-header h2 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+.btn-primary {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.search-box {
+    width: 250px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    flex: 1;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.user-table th, .user-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.user-table th {
+    background-color: #f9fafb;
+    font-size: 13px;
+    color: #555;
+}
+
+/* AVATAR BASE */
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* ROLE COLORS */
+.avatar.customer {
+    background: green; /* hijau */
+}
+
+.avatar.admin {
+    background: purple; /* ungu */
+}
+
+/* BADGE ROLE */
+.badge-customer {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 12px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.badge-admin {
+    background: #ede9fe;
+    color: #6d28d9;
+    padding: 12px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+
+.user-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.badge-admin {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.badge-customer {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.action a {
+    margin-right: 10px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* =========================
+   RESPONSIVE (MOBILE)
+   ========================= */
+@media (max-width: 768px) {
+
+    .manage-container {
+        padding: 10px;
+    }
+    
+    .manage-header {
+        flex-direction: row;      /* tetap sejajar */
+        gap: 10px;
+    }
+
+    .search-box {
+        flex: 1;                  /* search melebar */
+    }
+
+    .btn-primary {
+        white-space: nowrap;      /* tombol tidak turun */
+    }
+
+    table.user-table thead {
+        display: none;
+    }
+
+    table.user-table,
+    table.user-table tbody,
+    table.user-table tr,
+    table.user-table td {
+        display: block;
+        width: 100%;
+    }
+
+    table.user-table tr {
+        margin-bottom: 16px;
+        border-radius: 12px;
+        background: #f9fafb;
+        padding: 14px;
+    }
+
+    table.user-table td {
+        border: none;
+        padding: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    table.user-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #555;
+        font-size: 13px;
+    }
+
+    .user-name {
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .action {
+        gap: 10px;
+    }
+
+    .action a {
+        font-size: 14px;
+        padding: 6px 12px;
+        border-radius: 8px;
+    }
+}
