@@ -4,6 +4,10 @@
 
 > *A boarding-house cleaning service booking web app built with Java JSP & Servlet and MySQL — an Object-Oriented Programming course project at Telkom University.*
 
+Repo ini berisi dua versi:
+- **`/` (root)** — versi asli tugas besar: **Java JSP & Servlet**.
+- **`php/`** — versi **PHP native (PDO)** dengan tampilan, alur, dan model OOP (`User` → `Customer`/`Admin`) yang sama, dibuat agar aplikasi bisa di-hosting gratis di shared hosting PHP. Versi inilah yang dipakai untuk demo online.
+
 ![Halaman utama rapi.in](docs/screenshots/01-home.jpg)
 
 ---
@@ -100,6 +104,16 @@
 |---|---|---|
 | Admin | `admin@rapiin.com` | `admin123` |
 | Customer | `demo@rapiin.com` | `demo123` |
+
+---
+
+### Versi PHP (`php/`)
+
+1. Buat database MySQL, lalu impor `php/database.sql`.
+2. Atur koneksi di `php/config.php` (default: XAMPP `localhost`, user `root`, tanpa password).
+3. Salin isi folder `php/` ke `htdocs` (XAMPP) atau ke folder `htdocs` di hosting, lalu buka di browser.
+
+> Pada versi PHP, laporan harian ditampilkan sebagai halaman siap cetak (bisa disimpan sebagai PDF lewat dialog print browser), menggantikan iText di versi Java.
 
 ---
 
